@@ -1,0 +1,32 @@
+---
+description: Enforce Single Responsibility Principle (SRP) for UI components
+alwaysApply: false
+---
+
+### Component Single Responsibility Rule
+
+Adopt the Single Responsibility Principle (SRP) for all React components. Each component must have exactly one reason to change.
+
+- Clarify the component's purpose in its name and props. If you cannot describe it in a short phrase, the component likely has multiple responsibilities.
+- Split concerns across presentational and container components when appropriate.
+- **Do not** mix unrelated responsibilities in one component, such as:
+  - Rendering UI and performing complex data fetching or caching
+  - Business rules validation and layout composition
+  - Global state orchestration and low-level view logic
+- Prefer composing smaller components over adding conditional branches for unrelated behaviors.
+- Extract side effects (network requests, subscriptions, timers) into hooks or higher-level components.
+- Extract cross-cutting utilities (formatters, mappers) into functions or hooks, not component bodies.
+- Keep props focused on the component's single purpose; avoid "kitchen-sink" props that toggle many unrelated behaviors.
+
+Implementation cues:
+
+- If a component grows beyond ~200 lines or contains multiple major sections guarded by unrelated conditionals, consider refactoring into smaller components or hooks.
+- Create hooks like `useFetchX`, `useFormY`, `useFeatureFlag` for side effects and shared logic.
+- Co-locate derived helpers in separate files (e.g., `formatters.ts`, `mappers.ts`) and import them.
+
+Definition of done checks:
+
+- The component's name matches a single responsibility.
+- There is one clear reason it would need to change.
+- Non-UI logic is isolated in hooks/utilities where feasible.
+- Unrelated behaviors are implemented via composition, not conditionals.

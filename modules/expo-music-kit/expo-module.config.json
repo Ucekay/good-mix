@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android", "web"],
+  "apple": {
+    "modules": ["ExpoMusicKitModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.musickit.ExpoMusicKitModule"]
+  }
+}

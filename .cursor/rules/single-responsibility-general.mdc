@@ -1,0 +1,38 @@
+---
+alwaysApply: true
+---
+
+### General Single Responsibility Rule
+
+Apply the Single Responsibility Principle (SRP) to all non-UI code: modules, hooks, services, stores, domain objects, and utilities. Each unit should have exactly one reason to change.
+
+- Define a clear, single purpose for each file. If the description needs conjunctions ("and/also"), it likely has multiple responsibilities.
+- Keep layers separate:
+  - Business/domain logic
+  - I/O and side effects (network, storage, timers)
+  - State management/orchestration
+  - Pure utilities (formatting, mapping, parsing)
+- **Do not** couple unrelated concerns in the same unit, such as:
+  - Network requests with domain validation/formatting
+  - Feature flag checks with data mapping
+  - Global state orchestration with pure calculation logic
+  - View-related concerns inside generic hooks or services
+- Favor composition over conditionals that toggle unrelated behaviors.
+- Extract side effects to boundaries (e.g., service modules or effectful hooks), keep core logic pure and testable.
+- Keep public APIs small and purposeful; avoid multi-purpose god modules.
+
+Implementation cues:
+
+- If a file grows beyond what a single, meaningful name can capture, split it.
+- Separate pure functions into utilities; isolate effects in wrappers/adapters.
+- Create narrowly scoped hooks (e.g., `useUserSession`, `useProductSearch`) instead of generic, configurable mega-hooks.
+- Prefer adapter patterns for external APIs: one module to call the API, another to map to domain models.
+
+Definition of done checks:
+
+- The unit has one clear responsibility and one likely reason to change.
+- Core logic is pure where feasible; effects are isolated.
+- Public surface is minimal and oriented around one purpose.
+- Unit can be tested in isolation without complex setup.
+
+Note: This rule complements, and does not replace, the UI-focused rule in `single-responsibility-components.mdc`.
